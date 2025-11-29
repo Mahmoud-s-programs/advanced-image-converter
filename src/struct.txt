@@ -1,0 +1,9 @@
+src/
+├── assets/
+├── components/       # UI Components (Dropzone, Sliders)
+├── hooks/           # Custom React hooks
+├── lib/             # Helper functions (ZIP logic)
+├── store/           # Zustand state (Global App State)
+├── workers/         # Web Workers (ImageMagick logic)
+├── App.tsx
+└── main.tsx

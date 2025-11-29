@@ -1,0 +1,65 @@
+Image Converter App - Development Roadmap
+
+Phase 1: The Walking Skeleton (Core Functionality)
+
+Goal: Upload a file, convert it using default settings, and download it.
+
+[x] Project Setup: Vite, TypeScript, Tailwind installed.
+
+[x] Worker Setup: Basic magick-wasm worker created.
+
+[ ] Drag & Drop UI: Build the FileDropzone component using react-dropzone.
+
+[ ] Queue Display: Create a FileList component to show uploaded files (Name, Size, Status).
+
+[ ] Wiring: Connect the Dropzone to the Zustand store, and the Store to the Worker.
+
+[ ] Basic Download: Add a button to download the converted Blob.
+
+Phase 2: Controls & Customization (The "Converter" Logic)
+
+Goal: User can change formats (JPG/PNG) and quality settings.
+
+[ ] Settings Component: Create ConversionSettings (Format dropdown, Quality slider).
+
+[ ] State Update: Update Zustand ImageJob interface to include targetFormat and quality.
+
+[ ] Worker Update: Modify imageProcessor.ts to respect the format and quality passed from the UI.
+
+[ ] Format Specifics: Add logic for PNG optimization vs JPG compression (FR2).
+
+Phase 3: Visualization & Comparisons (The "Wow" Factor)
+
+Goal: User can see exactly what changed before downloading.
+
+[ ] Comparison Viewer: Install and implement react-compare-slider.
+
+[ ] Dual Preview: Pass the originalFile URL and convertedBlob URL to the slider.
+
+[ ] Stats Badge: Calculate and display "% saved" (e.g., "-45% Size").
+
+[ ] Zoom/Pan: Add basic zoom controls to the preview modal.
+
+Phase 4: Batch Operations & Power Features
+
+Goal: Handle 50 files as easily as 1 file.
+
+[ ] Concurrency Manager: specific logic in App.tsx to only process 2 files at a time (prevent browser crash).
+
+[ ] Bulk Actions: Add "Apply to All" button for settings.
+
+[ ] Zip Generation: Create a downloadAllAsZip utility function using jszip.
+
+[ ] History: Persist the queue to localStorage so it survives a page refresh.
+
+Phase 5: UI Polish & specialized Formats
+
+Goal: Make it look like a pro tool (Visual Design DS1).
+
+[] Centering Everything: Center the layout such that no space is wasted whether it is on mobiles or desktops
+
+[ ] Sidebar Layout: Implement the collapsible sidebar for History/Settings.
+
+[ ] Animations: Add framer-motion for smooth entry of list items.
+
+[ ] Error Handling: Add "Toasts" (Notifications) when a file fails to convert.
